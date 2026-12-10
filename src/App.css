@@ -1,0 +1,20 @@
+.recipe-img {
+  height: 160px;
+  object-fit: cover;
+}
+
+.recipe-card {
+  transition: transform 0.2s;
+}
+
+.recipe-card:hover {
+  transform: translateY(-4px);
+}
+
+/* form stays on screen while scrolling (only for big screens) */
+@media (min-width: 992px) {
+  .form-box {
+    position: sticky;
+    top: 20px;
+  }
+}
