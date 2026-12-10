@@ -17,9 +17,13 @@ function App() {
     dispatch(fetchRecipes());
   }, [dispatch]);
 
-  // search by cuisine (client side)
-  const filteredRecipes = recipes.filter((item) =>
-    item.cuisine.toLowerCase().includes(search.trim().toLowerCase())
+  // search by cuisine or recipe name (client side)
+  const searchText = search.trim().toLowerCase();
+
+  const filteredRecipes = recipes.filter(
+    (item) =>
+      item.cuisine.toLowerCase().includes(searchText) ||
+      item.name.toLowerCase().includes(searchText)
   );
 
   const handleEdit = (recipe) => {
@@ -57,7 +61,7 @@ function App() {
             <input
               type="text"
               className="form-control mb-4"
-              placeholder="Search recipes by cuisine (eg: Italian, Asian, Indian)"
+              placeholder="Search by cuisine or recipe name (eg: Italian, Pizza)"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
